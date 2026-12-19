@@ -14,10 +14,7 @@ floatingPreview.setAttribute('aria-hidden', 'true');
 floatingPreview.inert = true;
 document.body.append(floatingPreview);
 
-let previewTimer;
-
 function closePreview() {
-  clearTimeout(previewTimer);
   floatingPreview.classList.remove('visible');
   floatingPreview.replaceChildren();
 }
@@ -43,26 +40,24 @@ function attachPreview(trigger, type, render) {
   trigger.addEventListener('pointerenter', event => {
     if (event.pointerType !== 'mouse') return;
     closePreview();
-    previewTimer = setTimeout(() => {
-      if (panel.open) return;
-      floatingPreview.className = 'floating-preview ' + type;
-      render(floatingPreview);
-      const anchor = trigger.getBoundingClientRect();
-      const width = floatingPreview.offsetWidth;
-      const height = floatingPreview.offsetHeight;
-      const margin = 12;
-      const right = anchor.right + margin;
-      const left = anchor.left - width - margin;
-      const centered = anchor.left + (anchor.width - width) / 2;
-      const x = type === 'project-preview' && right + width + margin <= innerWidth ? right :
-        type === 'project-preview' && left >= margin ? left : centered;
-      const y = type === 'video-preview' ?
-        (anchor.top >= height + 2 * margin ? anchor.top - height - margin : anchor.bottom + margin) :
-        event.clientY - height / 2;
-      floatingPreview.style.left = Math.max(margin, Math.min(x, innerWidth - width - margin)) + 'px';
-      floatingPreview.style.top = Math.max(margin, Math.min(y, innerHeight - height - margin)) + 'px';
-      floatingPreview.classList.add('visible');
-    }, type === 'video-preview' ? 350 : 180);
+    if (panel.open) return;
+    floatingPreview.className = 'floating-preview ' + type;
+    render(floatingPreview);
+    const anchor = trigger.getBoundingClientRect();
+    const width = floatingPreview.offsetWidth;
+    const height = floatingPreview.offsetHeight;
+    const margin = 12;
+    const right = anchor.right + margin;
+    const left = anchor.left - width - margin;
+    const centered = anchor.left + (anchor.width - width) / 2;
+    const x = type === 'project-preview' && right + width + margin <= innerWidth ? right :
+      type === 'project-preview' && left >= margin ? left : centered;
+    const y = type === 'video-preview' ?
+      (anchor.top >= height + 2 * margin ? anchor.top - height - margin : anchor.bottom + margin) :
+      event.clientY - height / 2;
+    floatingPreview.style.left = Math.max(margin, Math.min(x, innerWidth - width - margin)) + 'px';
+    floatingPreview.style.top = Math.max(margin, Math.min(y, innerHeight - height - margin)) + 'px';
+    floatingPreview.classList.add('visible');
   });
   trigger.addEventListener('pointerleave', closePreview);
 }

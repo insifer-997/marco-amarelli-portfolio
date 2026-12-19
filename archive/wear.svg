@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="840" viewBox="0 0 520 840" preserveAspectRatio="none">
+  <defs>
+    <filter id="chips" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".17 .21" numOctaves="3" seed="23" result="fibres"/>
+      <feDisplacementMap in="SourceGraphic" in2="fibres" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+  <g filter="url(#chips)" fill="none" stroke-linecap="round">
+    <rect x="2" y="2" width="516" height="836" rx="9" stroke="#382718" stroke-opacity=".68" stroke-width="4"/>
+    <path d="M1 62V13Q1 2 14 2H77M455 1H505Q517 2 518 14V42M1 773V826Q2 838 16 838H58M432 839H507Q518 838 519 823V757"
+          stroke="#ead7b4" stroke-width="5" opacity=".8"/>
+    <path d="M2 96v41m0 72v22m2 345v35m514-462v69m0 313v32M113 2h45m102 0h19m23 836h75m-258 0h27"
+          stroke="#d7bb8e" stroke-width="3" opacity=".68"/>
+    <path d="M1 20L30 0M3 47L44 0M517 824l-34 15M4 834l32-19M511 19l-16-16"
+          stroke="#f8e6c6" stroke-width="2" opacity=".46"/>
+  </g>
+</svg>

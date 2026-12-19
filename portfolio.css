@@ -13,8 +13,6 @@
   pointer-events:none;
   visibility:hidden;
   opacity:0;
-  transform:scale(.88) translateY(6px);
-  transition:transform 180ms ease-out, opacity 180ms ease-out;
   color:var(--text);
   background:var(--panel);
   border:1px solid var(--panel-edge);
@@ -23,13 +21,12 @@
   box-shadow:0 12px 40px #000b;
   font:14px/1.45 Inter,sans-serif;
 }
-.floating-preview.visible {visibility:visible;opacity:1;transform:none}
+.floating-preview.visible {visibility:visible;opacity:1}
 .floating-preview strong {display:block;font:22px/1.2 Fraunces,serif;margin-bottom:8px}
 .floating-preview small {display:block;color:#ffb477;margin-top:12px}
 .floating-preview .role-tag {color:#ffb477;font-size:11px}
 .floating-preview p {margin:8px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .video-preview iframe {display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;pointer-events:none}
-@media (prefers-reduced-motion:reduce) {.floating-preview {transition:none;transform:none}}
 dialog {margin:auto;padding:0;border:1px solid var(--panel-edge);border-radius:6px;color:var(--text);background:var(--panel);width:min(92vw,580px);max-height:95dvh}
 dialog::backdrop {background:#08080aed}
 html:has(dialog[open]) {overflow:hidden}

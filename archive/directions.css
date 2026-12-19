@@ -1,0 +1,210 @@
+/* Shared visual treatment for the local design previews. */
+body {
+  --bg: #0e0e11;
+  --panel: #151519;
+  --panel-edge: #35343b;
+  --text-dim: #c1bdba;
+  --amber: #e5aa77;
+  --teal: #b7c8c8;
+}
+body[data-section="gaming"] { --amber: #a9dec7; --teal: #b8d7ce; }
+.spine { display: none; }
+.topbar {
+  position: absolute;
+  left: 0;
+  top: 52px;
+  gap: 12px;
+  padding: 18px clamp(16px, 5vw, 72px);
+}
+.wrap { width: min(1120px, calc(100% - 2 * clamp(16px, 5vw, 72px))); max-width: none; }
+.page-hero { position: relative; isolation: isolate; padding: 130px 0 56px; }
+.page-hero h1 { font-size: clamp(4.5rem, 11vw, 10rem); line-height: .96; letter-spacing: -.055em; }
+.page-hero p { color: #e4dfda; max-width: 46ch; }
+.page-bio-extra { margin: 0 auto; padding: 32px 0; border-top: 1px solid var(--panel-edge); }
+.page-bio-extra p { max-width: 74ch; }
+.timeline { padding: 42px 0 80px; }
+.preview-switcher {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  align-items: center;
+  padding: 10px clamp(16px, 5vw, 72px);
+  background: #101013;
+  border-bottom: 1px solid #49454d;
+  font: 13px/1.5 Inter, sans-serif;
+}
+.preview-switcher a { padding-block: 4px; }
+.preview-switcher .selected { color: var(--amber); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.preview-section-links { margin-left: auto; display: flex; gap: 12px; }
+#projects { display: grid; align-items: start; gap: clamp(20px, 3vw, 44px); }
+#projects .window {
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  opacity: 1;
+  transform: none;
+  scroll-margin-top: 100px;
+}
+.window .titlebar { display: none; }
+.window .body { padding: clamp(18px, 3vw, 36px); }
+.window .body h3 { font-size: clamp(24px, 3vw, 42px); line-height: 1.08; margin-bottom: 12px; }
+.window .cover { transition: filter .2s ease; }
+.poster:hover .cover { filter: brightness(1.12); }
+.watch-btn { background: var(--amber); color: #121214; }
+.study-link, .floating-preview small { color: var(--amber); }
+.trailer-block { max-width: 840px; margin-bottom: 36px; }
+
+/* Grande schermo */
+[data-look="grande-schermo"] .page-hero {
+  min-height: min(660px, 78svh);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+[data-look="grande-schermo"] .page-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 calc((100% - 100vw) / 2);
+  background: linear-gradient(0deg,#0e0e11 2%,transparent 86%),
+              linear-gradient(90deg,#0e0e11 8%,#0e0e1180 55%,#0e0e1114),
+              var(--hero-art) 78% 45% / cover no-repeat;
+}
+[data-look="grande-schermo"] .window {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  align-items: stretch;
+}
+[data-look="grande-schermo"] .window .body { align-self: center; }
+[data-look="grande-schermo"] .window .cover { height: 100%; max-height: 560px; object-position: center 36%; }
+
+/* Festival */
+[data-look="festival"] { --bg: #15110f; --panel: #211b17; --panel-edge: #433830; --text: #fff1df; }
+[data-look="festival"] .page-hero { padding-bottom: 34px; }
+[data-look="festival"] .page-hero h1 { font-style: italic; }
+[data-look="festival"] #projects { grid-template-columns: repeat(3,minmax(0,1fr)); }
+[data-look="festival"][data-section="gaming"] #projects { grid-template-columns: repeat(2,minmax(0,1fr)); }
+[data-look="festival"] .window { border-radius: 0; }
+[data-look="festival"] .window .cover { aspect-ratio: 2 / 3 !important; object-fit: cover; }
+
+/* Sala di montaggio */
+[data-look="montaggio"] { --bg: #11151a; --panel: #181e26; --panel-edge: #3a4855; --amber: #a9dfd9; }
+[data-look="montaggio"] .page-hero {
+  padding-bottom: 44px;
+  background: repeating-linear-gradient(90deg, transparent 0 39px, #ffffff08 39px 40px);
+}
+[data-look="montaggio"] .page-hero h1 { font-family: Inter,sans-serif; font-weight: 600; }
+[data-look="montaggio"] #projects { gap: 16px; grid-template-columns: repeat(2,minmax(0,1fr)); }
+[data-look="montaggio"] .window .titlebar {
+  display: flex;
+  grid-row: 1;
+  padding: 12px 16px;
+  background: #11161e;
+}
+[data-look="montaggio"] .window { display: grid; border-radius: 10px; }
+[data-look="montaggio"] .window .cover { aspect-ratio: 16 / 10 !important; object-position: center 36%; }
+[data-look="montaggio"] .window .body h3 { font-family: Inter,sans-serif; font-size: clamp(24px,3vw,36px); font-weight: 600; }
+
+@media (max-width: 820px) {
+  [data-look="festival"] #projects { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 580px) {
+  .preview-section-links { margin-left: 0; }
+  .page-hero { padding-top: 145px; }
+  .topbar { flex-direction: row; align-items: center; top: 82px; }
+  [data-look="grande-schermo"] .page-hero::before { background-position: center; }
+  [data-look="grande-schermo"] .window,
+  [data-look="festival"] #projects,
+  [data-look="festival"][data-section="gaming"] #projects,
+  [data-look="montaggio"] #projects { grid-template-columns: minmax(0,1fr); }
+  [data-look="grande-schermo"] .window .cover { height: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .window .cover { transition: none; } }
+
+/* Two alternatives with more readable project titles and body text. */
+:is([data-look="titoli-di-testa"], [data-look="rassegna"]) .page-hero h1 {
+  font-size: clamp(52px, 8vw, 106px);
+  letter-spacing: -.035em;
+  line-height: 1.03;
+}
+:is([data-look="titoli-di-testa"], [data-look="rassegna"]) .page-hero p,
+:is([data-look="titoli-di-testa"], [data-look="rassegna"]) .page-bio-extra p,
+:is([data-look="titoli-di-testa"], [data-look="rassegna"]) .window .body p {
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--text-dim);
+}
+:is([data-look="titoli-di-testa"], [data-look="rassegna"]) .window .body h3 {
+  font-size: clamp(26px, 3.1vw, 43px);
+  line-height: 1.19;
+  letter-spacing: -.018em;
+  text-wrap: balance;
+}
+:is([data-look="titoli-di-testa"], [data-look="rassegna"]) :is(.window .credit, .window .role-tag) {
+  font-size: 13px;
+  line-height: 1.5;
+}
+:is([data-look="titoli-di-testa"], [data-look="rassegna"]) :is(.floating-preview strong, .details h3, .details h4) {
+  font-family: var(--display-font);
+  line-height: 1.2;
+}
+[data-look="titoli-di-testa"] {
+  --bg: #101316;
+  --panel: #181e22;
+  --panel-edge: #38444b;
+  --text-dim: #cfdbdf;
+  --display-font: Inter, system-ui, sans-serif;
+}
+[data-look="titoli-di-testa"] :is(.page-hero h1, .window .body h3) { font-family: var(--display-font); font-weight: 600; }
+[data-look="titoli-di-testa"] .page-hero {
+  min-height: 460px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+[data-look="titoli-di-testa"] .page-hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 52px 0 0 31%;
+  background: linear-gradient(90deg, #101316, transparent 75%),
+              linear-gradient(0deg, #101316, transparent 50%),
+              var(--hero-art) center 38% / cover no-repeat;
+}
+[data-look="titoli-di-testa"] #projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+[data-look="titoli-di-testa"] .window .cover { aspect-ratio: 16 / 10 !important; object-position: center 36%; }
+
+[data-look="rassegna"] {
+  --bg: #f0ebe2;
+  --panel: #faf6ef;
+  --panel-edge: #d3c8b7;
+  --text: #25201c;
+  --text-dim: #463c35;
+  --amber: #852f27;
+  --teal: #534037;
+  --line: #d3c8b7;
+  --display-font: Georgia, serif;
+}
+[data-look="rassegna"] :is(.page-hero h1, .window .body h3) { font-family: var(--display-font); }
+[data-look="rassegna"] .preview-switcher { background: var(--panel); }
+[data-look="rassegna"] .watch-btn { background: var(--amber); color: #fff; }
+[data-look="rassegna"] .details .study p,
+[data-look="rassegna"] .details .credit { color: var(--text-dim); }
+[data-look="rassegna"] :is(.details .role-tag, .floating-preview small) { color: var(--amber); }
+[data-look="rassegna"] .cue { color: #fff; }
+[data-look="rassegna"] #projects .window {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  border-radius: 0;
+}
+[data-look="rassegna"] .window .poster { align-self: stretch; }
+[data-look="rassegna"] .window .cover { height: 100%; max-height: 475px; object-position: center 32%; }
+@media (max-width: 700px) {
+  [data-look="titoli-di-testa"] #projects,
+  [data-look="rassegna"] #projects .window { grid-template-columns: minmax(0, 1fr); }
+  [data-look="titoli-di-testa"] .page-hero::before { inset-inline-start: 0; }
+}
