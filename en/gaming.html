@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game music, sound design and UE5 audio | Marco Amarelli</title>
+<meta name="description" content="Explore original game music, sound effects and Unreal Engine 5 audio implementation for Fumble and End of the Line.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marcoamarelli.com/en/gaming.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Game music, sound design and UE5 audio | Marco Amarelli">
+<meta property="og:description" content="Explore original game music, sound effects and Unreal Engine 5 audio implementation for Fumble and End of the Line.">
+<meta property="og:url" content="https://marcoamarelli.com/en/gaming.html">
+<meta property="og:image" content="https://marcoamarelli.com/media/index-1.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Game music, sound design and UE5 audio | Marco Amarelli">
+<meta name="twitter:description" content="Explore original game music, sound effects and Unreal Engine 5 audio implementation for Fumble and End of the Line.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16151A; --panel:#1F1E24; --panel-edge:#2C2A31;
+  --text:#EDEAE3; --text-dim:#98938A; --amber:#C97B3C; --teal:#5C7E86;
+  --line:rgba(237,234,227,0.09);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
+::selection{background:var(--amber);color:#16151A;}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;margin:0;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+
+body.lang-en .it{display:none;}
+body:not(.lang-en) .en{display:none;}
+
+.topbar{
+  position:fixed; top:0; left:44px; right:0; z-index:60;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 28px; pointer-events:none;
+}
+.topbar > *{ pointer-events:auto; }
+.nav{
+  display:flex; gap:4px; background:rgba(22,21,26,0.55); backdrop-filter:blur(6px);
+  border:1px solid var(--panel-edge); border-radius:20px; padding:4px;
+}
+.nav a{
+  font-family:'IBM Plex Mono',monospace; font-size:12px; text-decoration:none;
+  color:var(--text-dim); padding:7px 14px; border-radius:16px; transition:background .2s,color .2s;
+  letter-spacing:.02em;
+}
+.nav a.active{ background:var(--panel-edge); color:var(--text); }
+.langtoggle{
+  display:flex; gap:2px; background:rgba(22,21,26,0.55); backdrop-filter:blur(6px);
+  border:1px solid var(--panel-edge); border-radius:20px; padding:4px;
+}
+.langtoggle a{
+  background:none; border:none; color:var(--text-dim); font-family:'IBM Plex Mono',monospace;
+  font-size:12px; padding:6px 12px; border-radius:16px; cursor:pointer; transition:background .2s,color .2s;
+}
+.langtoggle a.active{ background:var(--amber); color:#16151A; }
+
+.spine{
+  position:fixed; left:0; top:0; bottom:0; width:44px; border-right:1px solid var(--line);
+  display:flex; flex-direction:column; align-items:center; padding-top:28px; z-index:50;
+  background:linear-gradient(180deg, var(--bg) 0%, rgba(22,21,26,0.85) 100%);
+}
+.spine .rec{ width:7px; height:7px; border-radius:50%; background:var(--amber); margin-bottom:16px; animation:pulse 2.2s ease-in-out infinite; }
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+.spine .tc{ writing-mode:vertical-rl; text-orientation:mixed; font-size:10px; letter-spacing:.08em; color:var(--text-dim); transform:rotate(180deg); }
+
+main{ padding-left:44px; }
+.wrap{ max-width:760px; margin:0 auto; padding:0 28px; }
+section{ border-top:1px solid var(--line); }
+.section-label{ font-family:'Fraunces',serif; font-weight:500; font-size:32px; color:var(--text); letter-spacing:-.01em; padding-top:56px; margin-bottom:40px; text-transform:none; }
+
+.hero{ position:relative; min-height:145vh; display:flex; align-items:flex-end; border-top:none; }
+.hero-bg{ position:absolute; inset:0; z-index:0; }
+.hero-bg img{ width:100%; height:100%; object-fit:cover; object-position:center 30%; }
+.hero-bg::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,21,26,.15) 0%, rgba(22,21,26,.55) 65%, var(--bg) 100%); }
+.hero-content{ position:relative; z-index:1; padding:0 0 64px; width:100%; }
+.hero .kicker{ color:var(--amber); font-size:13px; margin-bottom:14px; }
+.hero h1{ font-size:clamp(40px,8vw,76px); line-height:1.02; letter-spacing:-.01em; }
+.hero .signature{ max-width:520px; width:70%; height:auto; margin:0 0 6px; opacity:.95; }
+.hero .role{ margin-top:14px; font-size:18px; color:var(--text); max-width:480px; line-height:1.5; opacity:.9; }
+
+.page-hero{ padding:150px 0 60px; }
+.page-hero h1{ font-size:clamp(34px,6vw,56px); }
+.page-hero .kicker{ color:var(--amber); font-size:13px; margin-bottom:14px; }
+.page-hero p{ margin-top:16px; font-size:17px; color:var(--text-dim); max-width:520px; line-height:1.6; }
+
+/* --- compact contact strip (top, after hero) --- */
+.contact-strip{ padding:34px 0; }
+.contact-strip .wrap{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 28px; }
+.contact-strip .cs-label{ font-size:12px; color:var(--text-dim); letter-spacing:.04em; margin-right:8px; }
+.contact-strip a{ font-size:15px; text-decoration:none; color:var(--text); border-bottom:1px solid var(--amber); padding-bottom:1px; }
+.social-links{ display:flex; gap:10px; margin-left:auto; }
+.social-links a{
+  width:34px; height:34px; border-radius:50%; border:1px solid var(--panel-edge);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.02em;
+  color:var(--text-dim); text-decoration:none; transition:color .2s, border-color .2s;
+}
+.social-links a:hover{ color:var(--amber); border-color:var(--amber); }
+@media (max-width:480px){ .social-links{ margin-left:0; } }
+
+.listen{ padding-bottom:100px; }
+.reel{ margin-bottom:36px; }
+.reel iframe{ width:100%; border-radius:4px; border:1px solid var(--panel-edge); }
+.reel-spotify iframe{ border:none; }
+
+/* --- services --- */
+.services{ padding:90px 0 110px; }
+.services-group{ margin-bottom:64px; }
+.services-group:last-child{ margin-bottom:0; }
+.services-group > .group-title{ font-size:13px; color:var(--amber); letter-spacing:.05em; margin-bottom:28px; font-family:'IBM Plex Mono',monospace; }
+.service-block{ padding:28px 0; border-top:1px solid var(--line); }
+.service-block:first-of-type{ border-top:none; padding-top:0; }
+.service-block h4{ font-size:19px; margin-bottom:12px; }
+.service-block p{ font-size:15px; line-height:1.65; color:var(--text-dim); margin:0 0 12px; }
+.service-block ul{ list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+@media (max-width:560px){ .service-block ul{ grid-template-columns:1fr; } }
+.service-block li{ font-size:14px; line-height:1.5; color:var(--amber); padding-left:14px; position:relative; }
+.service-block li::before{ content:'—'; position:absolute; left:0; color:var(--teal); }
+.service-block li b{ font-weight:600; color:var(--amber); }
+
+/* --- service icons (hover-interactive) --- */
+.sb-head{ display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+.sb-head h4{ margin-bottom:0; }
+.svc-icon{ width:38px; height:38px; flex:none; }
+.svc-icon .eqbar{ transform-box:fill-box; transform-origin:bottom; }
+.service-block:hover .svc-icon .eqbar{ animation:eqbounce .9s ease-in-out infinite; }
+.service-block:hover .svc-icon .eqbar:nth-child(2){ animation-delay:.15s; }
+.service-block:hover .svc-icon .eqbar:nth-child(3){ animation-delay:.3s; }
+@keyframes eqbounce{ 0%,100%{ transform:scaleY(.55); } 50%{ transform:scaleY(1); } }
+.svc-icon .ring{ transform-box:fill-box; transform-origin:center; }
+.service-block:hover .svc-icon .ring.r1{ animation:ripple 1.4s ease-out infinite; }
+.service-block:hover .svc-icon .ring.r2{ animation:ripple 1.4s ease-out infinite; animation-delay:.35s; }
+@keyframes ripple{ 0%{ transform:scale(.7); opacity:.9; } 100%{ transform:scale(1.15); opacity:0; } }
+.svc-icon .knob{ transform-box:fill-box; }
+.service-block:hover .svc-icon .knob{ animation:fadermove 1.6s ease-in-out infinite; }
+@keyframes fadermove{ 0%,100%{ transform:translateY(6px); } 50%{ transform:translateY(-6px); } }
+.svc-icon .wire{ stroke-dasharray:3 3; }
+.service-block:hover .svc-icon .wire{ animation:wireflow 1s linear infinite; }
+@keyframes wireflow{ to{ stroke-dashoffset:-12; } }
+
+/* --- trailer embed --- */
+.trailer-block{ margin-bottom:20px; }
+.trailer-block .label{ font-size:13px; color:var(--text-dim); margin-bottom:10px; }
+.trailer-block iframe{ width:100%; aspect-ratio:16/9; border:1px solid var(--panel-edge); border-radius:4px; }
+
+/* --- projects timeline --- */
+.timeline{ padding:60px 0 120px; }
+.window{
+  background:var(--panel); border:1px solid var(--panel-edge); border-radius:3px; max-width:480px; margin-bottom:56px;
+  opacity:0; transform:translateY(28px) translateX(var(--dx,0)) rotate(var(--rot,0deg));
+  transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.16,1.3,.3,1); overflow:hidden;
+}
+.window.in-view{ opacity:1; transform:translateY(0) translateX(0) rotate(0deg); }
+.window:nth-child(even){ margin-left:auto; }
+.window .cover{ width:100%; object-fit:cover; border-bottom:1px solid var(--panel-edge); display:block; }
+.window .titlebar{ display:flex; align-items:center; justify-content:space-between; padding:9px 14px; border-bottom:1px solid var(--panel-edge); }
+.window .titlebar .name{ font-size:11px; color:var(--text-dim); letter-spacing:.03em; }
+.window .titlebar .tc{ font-size:11px; color:var(--amber); }
+.window .body{ padding:20px 22px 24px; }
+.window .body h3{ font-size:21px; margin-bottom:6px; }
+.window .role-tag{ display:inline-block; font-size:11px; color:var(--teal); margin-bottom:12px; letter-spacing:.02em; }
+.window .body p{ font-size:15px; line-height:1.55; color:var(--text-dim); margin:0; }
+.window .credit{ font-size:12px; color:var(--text-dim); opacity:.75; margin-top:10px; }
+.window .embed{ margin-top:16px; }
+.window .embed iframe{ width:100%; border:none; border-radius:3px; }
+
+/* --- bio --- */
+.bio{ position:relative; padding:100px 0 110px; overflow:hidden; }
+.bio-bg{ position:absolute; inset:0; z-index:0; }
+.bio-bg img{ width:100%; height:100%; object-fit:cover; object-position:82% 18%; }
+.bio-bg::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,21,26,.12) 0%, rgba(22,21,26,.3) 100%); }
+.bio .wrap{ position:relative; z-index:1; }
+.bio-panel{
+  background:rgba(22,21,26,0.24); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  border:1px solid rgba(237,234,227,.10); border-radius:6px; padding:36px 32px;
+  max-width:420px; margin-right:auto;
+}
+.bio-panel .section-label{ padding-top:0; margin-bottom:24px; }
+.bio-panel p{ font-size:15px; line-height:1.7; color:var(--text); margin:0 0 14px; text-shadow:0 1px 10px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.8); }
+.bio-panel p:last-child{ margin-bottom:0; }
+.kw{ color:var(--amber); }
+.bio-links{ margin-top:22px; display:flex; gap:22px; flex-wrap:wrap; }
+.bio-links a{ color:var(--amber); font-size:14px; text-decoration:none; border-bottom:1px solid var(--amber); padding-bottom:1px; }
+@media (max-width:760px){ .bio-panel{ max-width:100%; margin-right:0; } .bio-bg img{ object-position:65% 15%; } }
+@media (max-width:600px){ .bio-panel{ padding:26px 20px; background:rgba(22,21,26,0.36); } }
+
+/* --- reviews / contact forms --- */
+.reviews{ padding:90px 0 110px; }
+.form-block{ display:flex; flex-direction:column; gap:14px; max-width:480px; }
+.form-block input, .form-block textarea{
+  background:var(--panel); border:1px solid var(--panel-edge); border-radius:3px;
+  color:var(--text); font-family:'Inter',sans-serif; font-size:15px; padding:12px 14px; width:100%;
+}
+.form-block textarea{ min-height:110px; resize:vertical; }
+.form-block button{
+  align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-size:13px; color:#16151A;
+  background:var(--amber); border:none; padding:11px 22px; border-radius:20px; cursor:pointer;
+}
+.form-note{ font-size:13px; color:var(--text-dim); margin-top:14px; max-width:480px; line-height:1.5; }
+.contact-form-wrap{ margin-top:32px; padding-top:32px; border-top:1px solid var(--line); }
+
+/* --- footer --- */
+footer{ padding:60px 0 70px; }
+footer .contact-line{ font-size:16px; margin-bottom:8px; }
+footer a{ color:var(--text); text-decoration:none; border-bottom:1px solid var(--amber); padding-bottom:1px; }
+footer .place{ color:var(--text-dim); font-size:13px; margin-top:18px; }
+footer .btn-mailto{
+  display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:14px; color:#16151A;
+  background:var(--amber); border:none; border-bottom:none; padding:13px 24px; border-radius:24px;
+  margin-bottom:18px; text-decoration:none;
+}
+
+/* --- cookie banner --- */
+.cookiebar{
+  position:fixed; left:0; right:0; bottom:0; z-index:80;
+  background:rgba(22,21,26,0.97); border-top:1px solid var(--panel-edge);
+  padding:20px 28px 20px 64px; display:flex; flex-wrap:wrap; gap:16px 24px; align-items:center; justify-content:space-between;
+}
+.cookiebar.hidden{ display:none; }
+.cookiebar p{ font-size:13px; color:var(--text-dim); line-height:1.5; margin:0; max-width:560px; }
+.cookiebar .actions{ display:flex; gap:10px; flex-wrap:wrap; }
+.cookiebar button{
+  font-family:'IBM Plex Mono',monospace; font-size:12px; border-radius:18px; padding:9px 16px; cursor:pointer; border:1px solid var(--panel-edge);
+}
+.cookiebar .accept-all{ background:var(--amber); color:#16151A; border:none; }
+.cookiebar .accept-essential{ background:none; color:var(--text); }
+@media (max-width:640px){ .cookiebar{ padding-left:28px; } }
+
+/* --- back to top --- */
+.backtotop{
+  position:fixed; right:24px; bottom:24px; z-index:70;
+  width:44px; height:44px; border-radius:50%; border:1px solid var(--panel-edge);
+  background:rgba(31,30,36,0.85); backdrop-filter:blur(6px); color:var(--text);
+  font-size:18px; line-height:1; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .25s, bottom .25s;
+}
+.backtotop.visible{ opacity:1; pointer-events:auto; }
+body.cookiebar-open .backtotop{ bottom:112px; }
+@media (max-width:640px){ .backtotop{ right:16px; bottom:16px; } body.cookiebar-open .backtotop{ bottom:150px; } }
+
+/* --- page intro extra (cinema/gaming background paragraphs) --- */
+.page-bio-extra{ padding-bottom:10px; }
+.page-bio-extra p{ font-size:16px; line-height:1.75; color:var(--text-dim); margin:0 0 16px; max-width:640px; }
+.page-bio-extra p:last-child{ margin-bottom:0; }
+
+@media (max-width:640px){
+  .spine{ width:30px; } main{ padding-left:30px; } .wrap{ padding:0 18px; }
+  .window:nth-child(even){ margin-left:0; } .topbar{ left:30px; flex-direction:column; align-items:flex-end; gap:8px; }
+  .reel iframe[src*="reelcrafter"]{ height:560px; }
+}
+@media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } .window{ opacity:1; transform:none; } }
+</style>
+<link rel="stylesheet" href="../portfolio.css">
+<script defer src="../portfolio.js"></script>
+<link rel="alternate" hreflang="it" href="https://marcoamarelli.com/gaming.html">
+<link rel="alternate" hreflang="en" href="https://marcoamarelli.com/en/gaming.html">
+</head>
+<body class="lang-en">
+
+<div class="spine"><div class="rec"></div><div class="tc mono" id="tc">00:00:00:00</div></div>
+<div class="topbar">
+  <div class="nav">
+    <a href="index.html" class="">Home</a>
+    <a href="cinema.html" class=""><span class="it">Cinema</span><span class="en">Film</span></a>
+    <a href="gaming.html" class="active">Gaming</a>
+  </div>
+  <div class="langtoggle">
+    <a lang="it" href="../gaming.html">IT</a>
+    <a lang="en" href="gaming.html" class="active">EN</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap page-hero">
+    <div class="kicker mono"><span class="it">LAVORI IN AMBITO GAMING</span><span class="en">GAME WORK</span></div>
+    <h1>Gaming</h1>
+    <p><span class="it">Composizione, sound design e implementazione audio per videogiochi, con middleware FMOD e Wwise su Unity e Unreal Engine 5.</span><span class="en">Composition, sound design and audio implementation for games, using FMOD and Wwise middleware in Unity and Unreal Engine 5.</span></p>
+  </div>
+  <div class="wrap page-bio-extra">
+    <div class="it">
+<p>Nel mondo dei videogiochi, Marco ha lavorato a <span class="kw">"End of the Line"</span>, un horror single-player inquietante e giocoso, occupandosi di Sound Design e Implementazione Audio in Unreal Engine 5, e a <span class="kw">"Fumble"</span>, un dating game a forte impronta narrativa, curando Musica e Sound Design. Attualmente lavora come sound designer a <span class="kw">"Where the Fog Dies"</span>, un imminente folk-horror ambientato nella Romagna medievale e ispirato al folklore e alle leggende locali.</p>
+<p>Marco è certificato <span class="kw">FMOD</span> e ha approfondito lo studio di <span class="kw">Wwise</span> e <span class="kw">Unreal Engine 5</span>, concentrandosi su audio interattivo, spazializzazione, organizzazione degli asset audio e sound design immersivo per esperienze narrative.</p>
+</div>
+    <div class="en">
+<p>In video games, Marco has worked on <span class="kw">"End of the Line"</span>, a spooky and playful single-player horror game, handling Sound Design and Audio Implementation in Unreal Engine 5, and <span class="kw">"Fumble"</span>, a narrative-driven dating game, providing Music and Sound Design. He is currently working as a sound designer on <span class="kw">"Where the Fog Dies"</span>, an upcoming folk-horror game set in medieval Romagna and inspired by local folklore and legends.</p>
+<p>Marco holds an <span class="kw">FMOD</span> certification and has studied <span class="kw">Wwise</span> and <span class="kw">Unreal Engine 5</span>, focusing on interactive audio, spatialization, audio asset organization, and immersive sound design for narrative experiences.</p>
+</div>
+  </div>
+  <section class="timeline">
+    <div class="wrap trailer-block">
+      <div class="label mono">Trailer — End of the Line</div>
+      <iframe src="https://www.youtube.com/embed/NDx9OqToWrE?si=9A-LBJnenWtcjiL9" title="End of the Line — Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <div class="wrap" id="projects"><article class="window" id="eotl" style="--dx:-10px;--rot:-1deg">
+    <button type="button" class="poster" aria-haspopup="dialog"><img loading="lazy" class="cover" style="aspect-ratio:700/393" src="../media/gaming-1.jpeg" alt="End of the Line"><span class="cue mono"><span class="it">Scheda progetto</span><span class="en">Project details</span> ↗</span></button>
+    <div class="titlebar">
+      <span class="name mono">eotl.session</span>
+      <span class="tc mono">00:04:11</span>
+    </div>
+    <div class="body">
+      <h3>End of the Line</h3>
+      <span class="role-tag mono"><span class="it">SOUND DESIGN — IMPLEMENTAZIONE AUDIO (UE5)</span><span class="en">SOUND DESIGN — AUDIO IMPLEMENTATION (UE5)</span></span>
+      <p><span class="it">Videogioco realizzato per la Brackeys Game Jam 2026. Un autista di autobus vive il turno di notte più spaventoso della sua vita: fai salire i passeggeri e portali a destinazione — ma attento, non tutti sono davvero passeggeri.</span><span class="en">A game made for Brackeys Game Jam 2026. A bus driver lives through the spookiest graveyard shift of his life — get the passengers safely to their stop, but watch out: not everyone boarding is really a passenger.</span></p>
+      <section class="study" hidden><h4>The night shift in Unreal Engine 5</h4><p>For End of the Line, made during the 2026 Brackeys Game Jam, I designed the sounds and implemented the audio directly in Unreal Engine 5 using MetaSounds.</p></section>
+
+      <div class="embed"><iframe loading="lazy" frameborder="0" src="https://itch.io/embed/4945503?dark=true" width="100%" height="167"><a href="https://llillak.itch.io/end-of-the-line">END OF THE LINE by llillak, Wannes De Tollenaere, YoranS, Jaimie AL, StoanO, spicychickennuggettt, Jennifer Matthes, insifer, Ahmad.ali999, Mauro Rojas</a></iframe></div>
+    </div>
+  </article>
+<article class="window" id="fumble" style="--dx:10px;--rot:1deg">
+    <button type="button" class="poster" aria-haspopup="dialog"><img loading="lazy" class="cover" style="aspect-ratio:670/1082" src="../media/gaming-2.jpeg" alt="Fumble"><span class="cue mono"><span class="it">Scheda progetto</span><span class="en">Project details</span> ↗</span></button>
+    <div class="titlebar">
+      <span class="name mono">fumble.session</span>
+      <span class="tc mono">00:09:47</span>
+    </div>
+    <div class="body">
+      <h3>Fumble</h3>
+      <span class="role-tag mono"><span class="it">MUSICA — SOUND DESIGN</span><span class="en">MUSIC — SOUND DESIGN</span></span>
+      <p><span class="it">Videogioco realizzato per la Brackeys Game Jam 2026. Una dating app appena lanciata: Gracie ci prova. La aiuterai a trovare l'amore della sua vita, o troverai qualcos'altro?</span><span class="en">A game made for Brackeys Game Jam 2026. A dating app just launched, and Gracie is giving it a try. Will you help her find the love of her life — or something else entirely?</span></p>
+      <section class="study" hidden><h4>Three days on Gracie’s laptop</h4><p>In Fumble we see Gracie’s world through her laptop screen. I wrote a score that changes with her over the three days of the game.</p>
+<h4>Why lo-fi jazz</h4><p>The pixel art immediately made me think of lo-fi. Jazz gave me a way to express the melancholy that can come with looking for love. It also suited the pace of a seven-day game jam. I built harmonic loops and improvised melodies over them to develop the themes.</p>
+<h4>The end of day one · spoilers</h4><p>At the end of the first day, Gracie discovers that a stalker is watching her. From then on, I made the music feel more alien with each passing day as her experience of sitting in front of that same screen changed.</p></section><a class="study-link" href="projects/fumble.html">Read the case study ↗</a>
+
+      <div class="embed"><iframe loading="lazy" frameborder="0" src="https://itch.io/embed/4953491?bg_color=222222&amp;fg_color=eeeeee&amp;border_color=363636" width="100%" height="167"><a href="https://hepialidae.itch.io/fumble">Fumble by hepialidae, thegoofiestgoob, insifer</a></iframe></div>
+    </div>
+  </article></div>
+  </section>
+</main>
+
+<div class="cookiebar hidden" id="cookiebar">
+  <p>
+    <span class="it">Questo sito include contenuti di terze parti (player audio ReelCrafter e Spotify, video YouTube, embed di gioco itch.io) che possono impostare cookie tecnici e di terze parti, necessari per mostrare quei contenuti.</span>
+    <span class="en">This site includes third-party content (ReelCrafter and Spotify audio players, YouTube videos, itch.io game embeds) that may set technical and third-party cookies, required to display that content.</span>
+  </p>
+  <div class="actions">
+    <button class="accept-essential" onclick="cookieChoice('essential')" aria-label="Accetta solo i cookie necessari / Accept only essential cookies"><span class="it">Solo necessari</span><span class="en">Essential only</span></button>
+    <button class="accept-all" onclick="cookieChoice('all')" aria-label="Accetta tutti i cookie / Accept all cookies"><span class="it">Accetta tutti</span><span class="en">Accept all</span></button>
+  </div>
+</div>
+
+<button id="backtotop" class="backtotop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Torna all'inizio della pagina / Back to top of page">↑</button>
+<script>
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); } });
+}, { threshold:0.05 });
+document.querySelectorAll('.window').forEach(w=>io.observe(w));
+
+
+const tc = document.getElementById('tc');
+function fmt(n){ return String(n).padStart(2,'0'); }
+function updateTC(){
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? window.scrollY / max : 0;
+  const totalFrames = Math.floor(pct * (60*60*30));
+  const ff = totalFrames % 30, ss = Math.floor(totalFrames/30)%60, mm = Math.floor(totalFrames/30/60)%60, hh = Math.floor(totalFrames/30/60/60);
+  tc.textContent = `${fmt(hh)}:${fmt(mm)}:${fmt(ss)}:${fmt(ff)}`;
+}
+window.addEventListener('scroll', updateTC, { passive:true });
+updateTC();
+
+/* --- cookie notice (informational; does not block third-party embeds) --- */
+function cookieChoice(choice){
+  try{ localStorage.setItem('ma_cookie_consent', choice); }catch(e){}
+  document.getElementById('cookiebar').classList.add('hidden');
+  document.body.classList.remove('cookiebar-open');
+}
+(function(){
+  let consent = null;
+  try{ consent = localStorage.getItem('ma_cookie_consent'); }catch(e){}
+  if(!consent){
+    document.addEventListener('DOMContentLoaded', function(){
+      document.getElementById('cookiebar').classList.remove('hidden');
+      document.body.classList.add('cookiebar-open');
+    });
+  }
+})();
+
+/* --- back to top --- */
+const btt = document.getElementById('backtotop');
+function updateBTT(){
+  if(!btt) return;
+  if(window.scrollY > 500){ btt.classList.add('visible'); } else { btt.classList.remove('visible'); }
+}
+window.addEventListener('scroll', updateBTT, { passive:true });
+updateBTT();
+
+</script>
+</body>
+</html>

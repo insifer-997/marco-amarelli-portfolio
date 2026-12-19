@@ -1,0 +1,49 @@
+.window {scroll-margin-top:100px}
+.poster {position:relative;display:block;width:100%;padding:0;border:0;background:#16151a;color:var(--text);cursor:pointer;text-align:left}
+.poster:focus-visible {outline:3px solid var(--amber);outline-offset:-4px}
+.cue {position:absolute;bottom:14px;right:14px;background:#16151aea;padding:10px 14px;border-radius:4px;font-size:12px}
+.floating-preview {
+  position:fixed;
+  z-index:75;
+  box-sizing:border-box;
+  width:min(340px, calc(100vw - 24px));
+  max-height:calc(100dvh - 24px);
+  overflow:hidden;
+  padding:16px;
+  pointer-events:none;
+  visibility:hidden;
+  opacity:0;
+  transform:scale(.88) translateY(6px);
+  transition:transform 180ms ease-out, opacity 180ms ease-out;
+  color:var(--text);
+  background:var(--panel);
+  border:1px solid var(--panel-edge);
+  border-top:2px solid var(--amber);
+  border-radius:8px;
+  box-shadow:0 12px 40px #000b;
+  font:14px/1.45 Inter,sans-serif;
+}
+.floating-preview.visible {visibility:visible;opacity:1;transform:none}
+.floating-preview strong {display:block;font:22px/1.2 Fraunces,serif;margin-bottom:8px}
+.floating-preview small {display:block;color:#ffb477;margin-top:12px}
+.floating-preview .role-tag {color:#ffb477;font-size:11px}
+.floating-preview p {margin:8px 0 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.video-preview iframe {display:block;width:100%;aspect-ratio:16/9;border:0;background:#000;pointer-events:none}
+@media (prefers-reduced-motion:reduce) {.floating-preview {transition:none;transform:none}}
+dialog {margin:auto;padding:0;border:1px solid var(--panel-edge);border-radius:6px;color:var(--text);background:var(--panel);width:min(92vw,580px);max-height:95dvh}
+dialog::backdrop {background:#08080aed}
+html:has(dialog[open]) {overflow:hidden}
+dialog button {display:block;margin-left:auto;position:sticky;top:0;padding:14px 18px;font:14px Inter,sans-serif;background:var(--panel);color:var(--text);cursor:pointer;border:none}
+dialog button:hover {color:#ffb477}
+dialog.theatre {width:min(96vw,1440px,calc((95dvh - 56px)*16/9));max-width:96vw}
+.theatre iframe {display:block;aspect-ratio:16/9;width:100%;border:0;background:black}
+.details {padding:0 7% 7%;line-height:1.6}
+.details h3 {font-size:30px;line-height:1.15}
+.details .role-tag {display:block;margin:16px 0;color:#ffb477;font-size:12px}
+.details .credit {margin-top:16px;font-size:14px;color:#c5c1ba}
+@media (scripting:none){.window{opacity:1;transform:none}.cue{display:none}}
+.study-link {display:inline-block;margin-top:16px;color:#ffb477;font-size:15px}
+.study-link:hover {text-decoration:underline}
+.details .study h4 {margin:24px 0 6px;font-size:21px;line-height:1.2}
+.details .study p {margin:0;color:#ddd9d2}
+.details .credit {padding-bottom:10px}

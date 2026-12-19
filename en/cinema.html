@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Film composer and sound designer | Marco Amarelli</title>
+<meta name="description" content="Watch short films and trailers. Explore film scores, sound design and stereo and 5.1 mixes by Marco Amarelli.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://marcoamarelli.com/en/cinema.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Film composer and sound designer | Marco Amarelli">
+<meta property="og:description" content="Watch short films and trailers. Explore film scores, sound design and stereo and 5.1 mixes by Marco Amarelli.">
+<meta property="og:url" content="https://marcoamarelli.com/en/cinema.html">
+<meta property="og:image" content="https://marcoamarelli.com/media/index-1.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Film composer and sound designer | Marco Amarelli">
+<meta name="twitter:description" content="Watch short films and trailers. Explore film scores, sound design and stereo and 5.1 mixes by Marco Amarelli.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#16151A; --panel:#1F1E24; --panel-edge:#2C2A31;
+  --text:#EDEAE3; --text-dim:#98938A; --amber:#C97B3C; --teal:#5C7E86;
+  --line:rgba(237,234,227,0.09);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;}
+::selection{background:var(--amber);color:#16151A;}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;margin:0;}
+.mono{font-family:'IBM Plex Mono',monospace;}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+
+body.lang-en .it{display:none;}
+body:not(.lang-en) .en{display:none;}
+
+.topbar{
+  position:fixed; top:0; left:44px; right:0; z-index:60;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:20px 28px; pointer-events:none;
+}
+.topbar > *{ pointer-events:auto; }
+.nav{
+  display:flex; gap:4px; background:rgba(22,21,26,0.55); backdrop-filter:blur(6px);
+  border:1px solid var(--panel-edge); border-radius:20px; padding:4px;
+}
+.nav a{
+  font-family:'IBM Plex Mono',monospace; font-size:12px; text-decoration:none;
+  color:var(--text-dim); padding:7px 14px; border-radius:16px; transition:background .2s,color .2s;
+  letter-spacing:.02em;
+}
+.nav a.active{ background:var(--panel-edge); color:var(--text); }
+.langtoggle{
+  display:flex; gap:2px; background:rgba(22,21,26,0.55); backdrop-filter:blur(6px);
+  border:1px solid var(--panel-edge); border-radius:20px; padding:4px;
+}
+.langtoggle a{
+  background:none; border:none; color:var(--text-dim); font-family:'IBM Plex Mono',monospace;
+  font-size:12px; padding:6px 12px; border-radius:16px; cursor:pointer; transition:background .2s,color .2s;
+}
+.langtoggle a.active{ background:var(--amber); color:#16151A; }
+
+.spine{
+  position:fixed; left:0; top:0; bottom:0; width:44px; border-right:1px solid var(--line);
+  display:flex; flex-direction:column; align-items:center; padding-top:28px; z-index:50;
+  background:linear-gradient(180deg, var(--bg) 0%, rgba(22,21,26,0.85) 100%);
+}
+.spine .rec{ width:7px; height:7px; border-radius:50%; background:var(--amber); margin-bottom:16px; animation:pulse 2.2s ease-in-out infinite; }
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.25;}}
+.spine .tc{ writing-mode:vertical-rl; text-orientation:mixed; font-size:10px; letter-spacing:.08em; color:var(--text-dim); transform:rotate(180deg); }
+
+main{ padding-left:44px; }
+.wrap{ max-width:760px; margin:0 auto; padding:0 28px; }
+section{ border-top:1px solid var(--line); }
+.section-label{ font-family:'Fraunces',serif; font-weight:500; font-size:32px; color:var(--text); letter-spacing:-.01em; padding-top:56px; margin-bottom:40px; text-transform:none; }
+
+.hero{ position:relative; min-height:145vh; display:flex; align-items:flex-end; border-top:none; }
+.hero-bg{ position:absolute; inset:0; z-index:0; }
+.hero-bg img{ width:100%; height:100%; object-fit:cover; object-position:center 30%; }
+.hero-bg::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,21,26,.15) 0%, rgba(22,21,26,.55) 65%, var(--bg) 100%); }
+.hero-content{ position:relative; z-index:1; padding:0 0 64px; width:100%; }
+.hero .kicker{ color:var(--amber); font-size:13px; margin-bottom:14px; }
+.hero h1{ font-size:clamp(40px,8vw,76px); line-height:1.02; letter-spacing:-.01em; }
+.hero .signature{ max-width:520px; width:70%; height:auto; margin:0 0 6px; opacity:.95; }
+.hero .role{ margin-top:14px; font-size:18px; color:var(--text); max-width:480px; line-height:1.5; opacity:.9; }
+
+.page-hero{ padding:150px 0 60px; }
+.page-hero h1{ font-size:clamp(34px,6vw,56px); }
+.page-hero .kicker{ color:var(--amber); font-size:13px; margin-bottom:14px; }
+.page-hero p{ margin-top:16px; font-size:17px; color:var(--text-dim); max-width:520px; line-height:1.6; }
+
+/* --- compact contact strip (top, after hero) --- */
+.contact-strip{ padding:34px 0; }
+.contact-strip .wrap{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 28px; }
+.contact-strip .cs-label{ font-size:12px; color:var(--text-dim); letter-spacing:.04em; margin-right:8px; }
+.contact-strip a{ font-size:15px; text-decoration:none; color:var(--text); border-bottom:1px solid var(--amber); padding-bottom:1px; }
+.social-links{ display:flex; gap:10px; margin-left:auto; }
+.social-links a{
+  width:34px; height:34px; border-radius:50%; border:1px solid var(--panel-edge);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.02em;
+  color:var(--text-dim); text-decoration:none; transition:color .2s, border-color .2s;
+}
+.social-links a:hover{ color:var(--amber); border-color:var(--amber); }
+@media (max-width:480px){ .social-links{ margin-left:0; } }
+
+.listen{ padding-bottom:100px; }
+.reel{ margin-bottom:36px; }
+.reel iframe{ width:100%; border-radius:4px; border:1px solid var(--panel-edge); }
+.reel-spotify iframe{ border:none; }
+
+/* --- services --- */
+.services{ padding:90px 0 110px; }
+.services-group{ margin-bottom:64px; }
+.services-group:last-child{ margin-bottom:0; }
+.services-group > .group-title{ font-size:13px; color:var(--amber); letter-spacing:.05em; margin-bottom:28px; font-family:'IBM Plex Mono',monospace; }
+.service-block{ padding:28px 0; border-top:1px solid var(--line); }
+.service-block:first-of-type{ border-top:none; padding-top:0; }
+.service-block h4{ font-size:19px; margin-bottom:12px; }
+.service-block p{ font-size:15px; line-height:1.65; color:var(--text-dim); margin:0 0 12px; }
+.service-block ul{ list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:6px 20px; }
+@media (max-width:560px){ .service-block ul{ grid-template-columns:1fr; } }
+.service-block li{ font-size:14px; line-height:1.5; color:var(--amber); padding-left:14px; position:relative; }
+.service-block li::before{ content:'—'; position:absolute; left:0; color:var(--teal); }
+.service-block li b{ font-weight:600; color:var(--amber); }
+
+/* --- service icons (hover-interactive) --- */
+.sb-head{ display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+.sb-head h4{ margin-bottom:0; }
+.svc-icon{ width:38px; height:38px; flex:none; }
+.svc-icon .eqbar{ transform-box:fill-box; transform-origin:bottom; }
+.service-block:hover .svc-icon .eqbar{ animation:eqbounce .9s ease-in-out infinite; }
+.service-block:hover .svc-icon .eqbar:nth-child(2){ animation-delay:.15s; }
+.service-block:hover .svc-icon .eqbar:nth-child(3){ animation-delay:.3s; }
+@keyframes eqbounce{ 0%,100%{ transform:scaleY(.55); } 50%{ transform:scaleY(1); } }
+.svc-icon .ring{ transform-box:fill-box; transform-origin:center; }
+.service-block:hover .svc-icon .ring.r1{ animation:ripple 1.4s ease-out infinite; }
+.service-block:hover .svc-icon .ring.r2{ animation:ripple 1.4s ease-out infinite; animation-delay:.35s; }
+@keyframes ripple{ 0%{ transform:scale(.7); opacity:.9; } 100%{ transform:scale(1.15); opacity:0; } }
+.svc-icon .knob{ transform-box:fill-box; }
+.service-block:hover .svc-icon .knob{ animation:fadermove 1.6s ease-in-out infinite; }
+@keyframes fadermove{ 0%,100%{ transform:translateY(6px); } 50%{ transform:translateY(-6px); } }
+.svc-icon .wire{ stroke-dasharray:3 3; }
+.service-block:hover .svc-icon .wire{ animation:wireflow 1s linear infinite; }
+@keyframes wireflow{ to{ stroke-dashoffset:-12; } }
+
+/* --- trailer embed --- */
+.trailer-block{ margin-bottom:20px; }
+.trailer-block .label{ font-size:13px; color:var(--text-dim); margin-bottom:10px; }
+.trailer-block iframe{ width:100%; aspect-ratio:16/9; border:1px solid var(--panel-edge); border-radius:4px; }
+
+/* --- projects timeline --- */
+.timeline{ padding:60px 0 120px; }
+.window{
+  background:var(--panel); border:1px solid var(--panel-edge); border-radius:3px; max-width:480px; margin-bottom:56px;
+  opacity:0; transform:translateY(28px) translateX(var(--dx,0)) rotate(var(--rot,0deg));
+  transition:opacity .7s cubic-bezier(.2,.8,.2,1), transform .85s cubic-bezier(.16,1.3,.3,1); overflow:hidden;
+}
+.window.in-view{ opacity:1; transform:translateY(0) translateX(0) rotate(0deg); }
+.window:nth-child(even){ margin-left:auto; }
+.window .cover{ width:100%; object-fit:cover; border-bottom:1px solid var(--panel-edge); display:block; }
+.window .titlebar{ display:flex; align-items:center; justify-content:space-between; padding:9px 14px; border-bottom:1px solid var(--panel-edge); }
+.window .titlebar .name{ font-size:11px; color:var(--text-dim); letter-spacing:.03em; }
+.window .titlebar .tc{ font-size:11px; color:var(--amber); }
+.window .body{ padding:20px 22px 24px; }
+.window .body h3{ font-size:21px; margin-bottom:6px; }
+.window .role-tag{ display:inline-block; font-size:11px; color:var(--teal); margin-bottom:12px; letter-spacing:.02em; }
+.window .body p{ font-size:15px; line-height:1.55; color:var(--text-dim); margin:0; }
+.window .credit{ font-size:12px; color:var(--text-dim); opacity:.75; margin-top:10px; }
+.window .watch{ margin-top:18px; }
+.watch-btn{ display:flex; align-items:center; gap:12px; width:100%; background:var(--amber); color:#16151A; border:none; border-radius:6px; padding:12px 16px; cursor:pointer; font-family:'Inter',sans-serif; font-size:15px; font-weight:600; text-align:left; transition:filter .2s, transform .2s; }
+.watch-btn:hover{ filter:brightness(1.1); transform:translateY(-1px); }
+.watch-btn:focus-visible{ outline:2px solid var(--text); outline-offset:3px; }
+.watch-btn .play{ flex:none; width:30px; height:30px; border-radius:50%; background:#16151A; color:var(--amber); display:flex; align-items:center; justify-content:center; font-size:11px; padding-left:2px; }
+.watch-btn .yt{ margin-left:auto; font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:400; letter-spacing:.06em; opacity:.7; }
+.watch.playing iframe{ display:block; width:100%; aspect-ratio:16/9; border:none; border-radius:4px; background:#000; }
+.window .embed{ margin-top:16px; }
+.window .embed iframe{ width:100%; border:none; border-radius:3px; }
+
+/* --- bio --- */
+.bio{ position:relative; padding:100px 0 110px; overflow:hidden; }
+.bio-bg{ position:absolute; inset:0; z-index:0; }
+.bio-bg img{ width:100%; height:100%; object-fit:cover; object-position:82% 18%; }
+.bio-bg::after{ content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,21,26,.12) 0%, rgba(22,21,26,.3) 100%); }
+.bio .wrap{ position:relative; z-index:1; }
+.bio-panel{
+  background:rgba(22,21,26,0.24); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px);
+  border:1px solid rgba(237,234,227,.10); border-radius:6px; padding:36px 32px;
+  max-width:420px; margin-right:auto;
+}
+.bio-panel .section-label{ padding-top:0; margin-bottom:24px; }
+.bio-panel p{ font-size:15px; line-height:1.7; color:var(--text); margin:0 0 14px; text-shadow:0 1px 10px rgba(0,0,0,.6), 0 1px 3px rgba(0,0,0,.8); }
+.bio-panel p:last-child{ margin-bottom:0; }
+.kw{ color:var(--amber); }
+.bio-links{ margin-top:22px; display:flex; gap:22px; flex-wrap:wrap; }
+.bio-links a{ color:var(--amber); font-size:14px; text-decoration:none; border-bottom:1px solid var(--amber); padding-bottom:1px; }
+@media (max-width:760px){ .bio-panel{ max-width:100%; margin-right:0; } .bio-bg img{ object-position:65% 15%; } }
+@media (max-width:600px){ .bio-panel{ padding:26px 20px; background:rgba(22,21,26,0.36); } }
+
+/* --- reviews / contact forms --- */
+.reviews{ padding:90px 0 110px; }
+.form-block{ display:flex; flex-direction:column; gap:14px; max-width:480px; }
+.form-block input, .form-block textarea{
+  background:var(--panel); border:1px solid var(--panel-edge); border-radius:3px;
+  color:var(--text); font-family:'Inter',sans-serif; font-size:15px; padding:12px 14px; width:100%;
+}
+.form-block textarea{ min-height:110px; resize:vertical; }
+.form-block button{
+  align-self:flex-start; font-family:'IBM Plex Mono',monospace; font-size:13px; color:#16151A;
+  background:var(--amber); border:none; padding:11px 22px; border-radius:20px; cursor:pointer;
+}
+.form-note{ font-size:13px; color:var(--text-dim); margin-top:14px; max-width:480px; line-height:1.5; }
+.contact-form-wrap{ margin-top:32px; padding-top:32px; border-top:1px solid var(--line); }
+
+/* --- footer --- */
+footer{ padding:60px 0 70px; }
+footer .contact-line{ font-size:16px; margin-bottom:8px; }
+footer a{ color:var(--text); text-decoration:none; border-bottom:1px solid var(--amber); padding-bottom:1px; }
+footer .place{ color:var(--text-dim); font-size:13px; margin-top:18px; }
+footer .btn-mailto{
+  display:inline-block; font-family:'IBM Plex Mono',monospace; font-size:14px; color:#16151A;
+  background:var(--amber); border:none; border-bottom:none; padding:13px 24px; border-radius:24px;
+  margin-bottom:18px; text-decoration:none;
+}
+
+/* --- cookie banner --- */
+.cookiebar{
+  position:fixed; left:0; right:0; bottom:0; z-index:80;
+  background:rgba(22,21,26,0.97); border-top:1px solid var(--panel-edge);
+  padding:20px 28px 20px 64px; display:flex; flex-wrap:wrap; gap:16px 24px; align-items:center; justify-content:space-between;
+}
+.cookiebar.hidden{ display:none; }
+.cookiebar p{ font-size:13px; color:var(--text-dim); line-height:1.5; margin:0; max-width:560px; }
+.cookiebar .actions{ display:flex; gap:10px; flex-wrap:wrap; }
+.cookiebar button{
+  font-family:'IBM Plex Mono',monospace; font-size:12px; border-radius:18px; padding:9px 16px; cursor:pointer; border:1px solid var(--panel-edge);
+}
+.cookiebar .accept-all{ background:var(--amber); color:#16151A; border:none; }
+.cookiebar .accept-essential{ background:none; color:var(--text); }
+@media (max-width:640px){ .cookiebar{ padding-left:28px; } }
+
+/* --- back to top --- */
+.backtotop{
+  position:fixed; right:24px; bottom:24px; z-index:70;
+  width:44px; height:44px; border-radius:50%; border:1px solid var(--panel-edge);
+  background:rgba(31,30,36,0.85); backdrop-filter:blur(6px); color:var(--text);
+  font-size:18px; line-height:1; cursor:pointer; opacity:0; pointer-events:none; transition:opacity .25s, bottom .25s;
+}
+.backtotop.visible{ opacity:1; pointer-events:auto; }
+body.cookiebar-open .backtotop{ bottom:112px; }
+@media (max-width:640px){ .backtotop{ right:16px; bottom:16px; } body.cookiebar-open .backtotop{ bottom:150px; } }
+
+/* --- page intro extra (cinema/gaming background paragraphs) --- */
+.page-bio-extra{ padding-bottom:10px; }
+.page-bio-extra p{ font-size:16px; line-height:1.75; color:var(--text-dim); margin:0 0 16px; max-width:640px; }
+.page-bio-extra p:last-child{ margin-bottom:0; }
+
+@media (max-width:640px){
+  .spine{ width:30px; } main{ padding-left:30px; } .wrap{ padding:0 18px; }
+  .window:nth-child(even){ margin-left:0; } .topbar{ left:30px; flex-direction:column; align-items:flex-end; gap:8px; }
+  .reel iframe[src*="reelcrafter"]{ height:560px; }
+}
+@media (prefers-reduced-motion: reduce){ *{ animation:none !important; transition:none !important; } .window{ opacity:1; transform:none; } }
+</style>
+<link rel="stylesheet" href="../portfolio.css">
+<script defer src="../portfolio.js"></script>
+<link rel="alternate" hreflang="it" href="https://marcoamarelli.com/cinema.html">
+<link rel="alternate" hreflang="en" href="https://marcoamarelli.com/en/cinema.html">
+</head>
+<body class="lang-en">
+
+<div class="spine"><div class="rec"></div><div class="tc mono" id="tc">00:00:00:00</div></div>
+<div class="topbar">
+  <div class="nav">
+    <a href="index.html" class="">Home</a>
+    <a href="cinema.html" class="active"><span class="it">Cinema</span><span class="en">Film</span></a>
+    <a href="gaming.html" class="">Gaming</a>
+  </div>
+  <div class="langtoggle">
+    <a lang="it" href="../cinema.html">IT</a>
+    <a lang="en" href="cinema.html" class="active">EN</a>
+  </div>
+</div>
+
+<main>
+  <div class="wrap page-hero">
+    <div class="kicker mono"><span class="it">LAVORI CINEMATOGRAFICI</span><span class="en">FILM WORK</span></div>
+    <h1><span class="it">Cinema</span><span class="en">Film</span></h1>
+    <p><span class="it">Cortometraggi, lungometraggi e animazioni — composizione, sound design e post-produzione audio.</span><span class="en">Shorts, features and animation — composition, sound design and audio post-production.</span></p>
+  </div>
+  <div class="wrap page-bio-extra">
+    <div class="it">
+<p>Il suo background cinematografico ha plasmato il suo approccio all'audio per videogiochi, con un'attenzione particolare all'atmosfera, alla narrazione e al rapporto tra musica e suono. Il suo lavoro come compositore include il thriller psicologico <span class="kw">"XIII"</span>, ispirato al tredicesimo canto della Divina Commedia di Dante, presentato all'<span class="kw">Intonations Festival</span> di San Pietroburgo. Ha inoltre mantenuto una collaborazione di lunga data con il regista <span class="kw">Ivano Iglio</span>, componendo le musiche di "XIII", <span class="kw">"I Cinque Anelli"</span> e <span class="kw">"Stasera Non Tornerò"</span>.</p>
+<p>Come sound designer, Marco ha lavorato al lungometraggio <span class="kw">"Resvrgis"</span>, selezionato ad <span class="kw">Alice nella Città</span> – Festival del Cinema di Roma, al <span class="kw">Sitges Film Festival</span>, al <span class="kw">Festival International du Film Fantastique de Gérardmer</span> e a <span class="kw">Les Étranges Nuits du Cinéma 2024</span>. Ha inoltre lavorato a diversi cortometraggi e progetti d'animazione, incluse produzioni realizzate con il <span class="kw">Centro Sperimentale di Cinematografia</span> di Cinecittà.</p>
+</div>
+    <div class="en">
+<p>His background in film has shaped his approach to game audio, with a strong focus on atmosphere, narrative, and the relationship between music and sound. His work as a composer includes the psychological thriller <span class="kw">"XIII"</span>, inspired by the thirteenth canto of Dante's Divine Comedy, which was featured at the <span class="kw">Intonations Festival</span> in Saint Petersburg. He has also maintained a long-standing collaboration with director <span class="kw">Ivano Iglio</span>, scoring "XIII", <span class="kw">"I Cinque Anelli"</span>, and <span class="kw">"Stasera Non Tornerò"</span>.</p>
+<p>As a sound designer, Marco worked on the feature film <span class="kw">"Resvrgis"</span>, selected at <span class="kw">Alice nella Città</span> – Rome Film Festival, <span class="kw">Sitges Film Festival</span>, <span class="kw">Festival International du Film Fantastique de Gérardmer</span>, and <span class="kw">Les Étranges Nuits du Cinéma 2024</span>. He has also worked on several short films and animated projects, including productions developed with the <span class="kw">Centro Sperimentale di Cinematografia</span> in Cinecittà.</p>
+</div>
+  </div>
+  <section class="timeline">
+    <div class="wrap" id="projects"><article class="window" id="sbb" style="--dx:-10px;--rot:-1deg">
+    <button type="button" class="poster" aria-haspopup="dialog"><img loading="lazy" class="cover" style="aspect-ratio:700/990" src="../media/cinema-1.jpeg" alt="Storia di una bella e di una bestia"><span class="cue mono"><span class="it">Scheda progetto</span><span class="en">Project details</span> ↗</span></button>
+    <div class="titlebar">
+      <span class="name mono">sbb.session</span>
+      <span class="tc mono">00:04:12</span>
+    </div>
+    <div class="body">
+      <h3>Storia di una bella e di una bestia</h3>
+      <span class="role-tag mono"><span class="it">MUSICA — SOUND DESIGN — POST-PRODUZIONE AUDIO</span><span class="en">MUSIC — SOUND DESIGN — AUDIO POST-PRODUCTION</span></span>
+      <p><span class="it">Una casa tranquilla in campagna, una coppia felice, un passato nascosto e un finale che non ti aspetti.</span><span class="en">A quiet house in the countryside, a happy couple, a hidden past and an ending you don't see coming.</span></p>
+      <section class="study" hidden><h4>Cello and electronic processing</h4><p>I layered several cello parts that interweave melodically and harmonically. I associated them with Nuria and Matteo’s life together and the future they imagine. The cello also reflects Nuria’s melancholy.</p><p>I associated Matteo’s past with distorted electronic sounds. Their contrast with the cellos marks the moment his past intrudes on the couple’s life.</p></section><a class="study-link" href="projects/storia-di-una-bella-e-di-una-bestia.html">Read the case study ↗</a>
+      <div class="credit"><span class="it">Regia di Simone Pascale</span><span class="en">Directed by Simone Pascale</span></div>
+      <div class="watch"><button type="button" class="watch-btn" data-yt="T55FQN1vyng" data-si="O3EM1HnI3pHOimsa" data-title="Storia di una bella e di una bestia" aria-label="Guarda il corto completo: Storia di una bella e di una bestia / Watch the full short: Storia di una bella e di una bestia"><span class="play" aria-hidden="true">&#9654;</span><span class="label"><span class="it">Guarda il corto completo</span><span class="en">Watch the full short</span></span><span class="yt">YOUTUBE</span></button></div>
+    </div>
+  </article>
+<article class="window" id="resvrgis" style="--dx:10px;--rot:1deg">
+    <button type="button" class="poster" aria-haspopup="dialog"><img loading="lazy" class="cover" style="aspect-ratio:700/1006" src="../media/cinema-2.jpeg" alt="Resvrgis"><span class="cue mono"><span class="it">Scheda progetto</span><span class="en">Project details</span> ↗</span></button>
+    <div class="titlebar">
+      <span class="name mono">resvrgis.session</span>
+      <span class="tc mono">00:09:24</span>
+    </div>
+    <div class="body">
+      <h3>Resvrgis</h3>
+      <span class="role-tag mono"><span class="it">SOUND DESIGN</span><span class="en">SOUND DESIGN</span></span>
+      <p><span class="it">Lungometraggio horror. Una ragazza con un passato difficile cerca di riavvicinarsi al suo vecchio gruppo di amici: una gita di caccia nel bosco rivela segreti lontani e una pericolosa creatura.</span><span class="en">A horror feature. A young woman with a difficult past tries to reconnect with her old friend group — a hunting trip in the woods uncovers old secrets and a dangerous creature.</span></p>
+      <section class="study" hidden><h4>Forest ambience and dynamic contrast</h4><p>I worked on the forest ambience and the sounds of the werewolf. The ambience suggests an off-screen presence even when the creature is out of sight.</p><p>I used the contrast between silence and impact to build tension. When the forest goes quiet, the anticipation gives the next impact more weight.</p></section><a class="study-link" href="projects/resvrgis.html">Read the case study ↗</a>
+      <div class="credit"><span class="it">Diretto da Francesco Carnesecchi, prodotto da ILLMATIC Film Group — selezionato ad Alice nella Città (Festival del Cinema di Roma), Sitges Film Festival, Festival International du Film Fantastique de Gérardmer e Les Étranges Nuits du Cinéma 2024</span><span class="en">Directed by Francesco Carnesecchi, produced by ILLMATIC Film Group — selected at Alice nella Città (Rome Film Festival), Sitges Film Festival, Festival International du Film Fantastique de Gérardmer, and Les Étranges Nuits du Cinéma 2024</span></div>
+
+    </div>
+  </article>
+<article class="window" id="eotw" style="--dx:-10px;--rot:-1deg">
+    <button type="button" class="poster" aria-haspopup="dialog"><img loading="lazy" class="cover" style="aspect-ratio:700/990" src="../media/cinema-3.jpeg" alt="Echoes of the Wave"><span class="cue mono"><span class="it">Scheda progetto</span><span class="en">Project details</span> ↗</span></button>
+    <div class="titlebar">
+      <span class="name mono">eotw.session</span>
+      <span class="tc mono">00:14:39</span>
+    </div>
+    <div class="body">
+      <h3>Echoes of the Wave</h3>
+      <span class="role-tag mono"><span class="it">SCORE MIXER</span><span class="en">SCORE MIXER</span></span>
+      <p><span class="it">Vent'anni dopo lo tsunami del 2004 che ha devastato le nazioni dell'Oceano Indiano, i sopravvissuti, gli attivisti e gli esperti dello Sri Lanka si confrontano con il suo impatto duraturo e si chiedono se le comunità costiere siano davvero preparate per la prossima ondata.</span><span class="en">Twenty years after the 2004 tsunami devastated nations across the Indian Ocean, survivors, activists and experts in Sri Lanka confront its lasting impact and ask whether coastal communities are truly prepared for the next wave.</span></p>
+      <section class="study" hidden><h4>Mixing the score</h4><p>I mixed recordings made by local musicians in Sri Lanka. The source quality varied between recordings. I worked to make the transitions sound consistent while preserving the character of the individual instruments.</p><p>I aimed for a contemporary mix that retained the character of the local musical tradition.</p></section><a class="study-link" href="projects/echoes-of-the-wave.html">Read the case study ↗</a>
+      <div class="credit"><span class="it">Regia di Giordano Margaglio — Produzione Jungle Film</span><span class="en">Directed by Giordano Margaglio — Produced by Jungle Film</span></div>
+      <div class="watch"><button type="button" class="watch-btn" data-yt="SArz8mbkeOw" data-si="QKCmiZ15W1VX1T8R" data-title="Echoes of the Wave" aria-label="Guarda il video: Echoes of the Wave / Watch the video: Echoes of the Wave"><span class="play" aria-hidden="true">&#9654;</span><span class="label"><span class="it">Guarda il video</span><span class="en">Watch the video</span></span><span class="yt">YOUTUBE</span></button></div>
+    </div>
+  </article>
+<article class="window" id="lbdc" style="--dx:10px;--rot:1deg">
+    <button type="button" class="poster" aria-haspopup="dialog"><img loading="lazy" class="cover" style="aspect-ratio:420/594" src="../media/cinema-4.jpeg" alt="La bambina di Chernobyl"><span class="cue mono"><span class="it">Scheda progetto</span><span class="en">Project details</span> ↗</span></button>
+    <div class="titlebar">
+      <span class="name mono">lbdc.session</span>
+      <span class="tc mono">00:19:51</span>
+    </div>
+    <div class="body">
+      <h3>La bambina di Chernobyl</h3>
+      <span class="role-tag mono"><span class="it">SOUND DESIGN</span><span class="en">SOUND DESIGN</span></span>
+      <p><span class="it">Il protagonista è un pasticcere: quando suo padre era sindaco, ogni anno arrivavano bambine da Chernobyl in fuga dalla guerra. Una di loro torna oggi, a riscoprire il proprio passato.</span><span class="en">The lead is a pastry chef — years ago, when his father was mayor, girls from Chernobyl arrived each year fleeing war. One of them returns now, to rediscover her past.</span></p>
+      <div class="credit"><span class="it">Regia di Massimo Nardin, produzione Cine1 Italia — in distribuzione in oltre 50 sale nei cinema italiani</span><span class="en">Directed by Massimo Nardin, produced by Cine1 Italia — released in over 50 Italian cinemas</span></div>
+      <div class="watch"><button type="button" class="watch-btn" data-yt="h4bec6F44vQ" data-si="s-E_4_X610y19394" data-title="La bambina di Chernobyl" aria-label="Guarda il video: La bambina di Chernobyl / Watch the video: La bambina di Chernobyl"><span class="play" aria-hidden="true">&#9654;</span><span class="label"><span class="it">Guarda il video</span><span class="en">Watch the video</span></span><span class="yt">YOUTUBE</span></button></div>
+    </div>
+  </article>
+<article class="window" id="5anelli" style="--dx:-10px;--rot:-1deg">
+    <button type="button" class="poster" aria-haspopup="dialog"><img loading="lazy" class="cover" style="aspect-ratio:700/875" src="../media/cinema-5.jpeg" alt="I cinque anelli"><span class="cue mono"><span class="it">Scheda progetto</span><span class="en">Project details</span> ↗</span></button>
+    <div class="titlebar">
+      <span class="name mono">5anelli.session</span>
+      <span class="tc mono">00:24:51</span>
+    </div>
+    <div class="body">
+      <h3>I cinque anelli</h3>
+      <span class="role-tag mono"><span class="it">MUSICA — SOUND DESIGN — POST-PRODUZIONE AUDIO</span><span class="en">MUSIC — SOUND DESIGN — AUDIO POST-PRODUCTION</span></span>
+      <p><span class="it">Una figlia, una storia d'amore difficile e non accettata da una madre fredda come il ghiaccio. A volte la frustrazione porta a reazioni sconsiderate, di cui ci si pente amaramente.</span><span class="en">A daughter, a difficult love story her mother refuses to accept. Frustration can lead to reckless choices — the kind you bitterly regret.</span></p>
+      <section class="study" hidden><h4>A recurring double bass theme</h4><p>I gave the double bass a recurring theme. Its low register and timbre sustain the tension in the family scenes. Each return of the theme recalls the oppressive atmosphere in which the daughter lives.</p></section><a class="study-link" href="projects/i-cinque-anelli.html">Read the case study ↗</a>
+      <div class="credit"><span class="it">Regia di Ivano Iglio</span><span class="en">Directed by Ivano Iglio</span></div>
+      <div class="watch"><button type="button" class="watch-btn" data-yt="BNZD5-nbKhc" data-si="AB3qDczk7u37gxoO" data-title="I cinque anelli" aria-label="Guarda il corto completo: I cinque anelli / Watch the full short: I cinque anelli"><span class="play" aria-hidden="true">&#9654;</span><span class="label"><span class="it">Guarda il corto completo</span><span class="en">Watch the full short</span></span><span class="yt">YOUTUBE</span></button></div>
+    </div>
+  </article>
+<article class="window" id="stasera" style="--dx:10px;--rot:1deg">
+    <button type="button" class="poster" aria-haspopup="dialog"><img loading="lazy" class="cover" style="aspect-ratio:700/991" src="../media/cinema-6.jpeg" alt="Stasera non tornerò"><span class="cue mono"><span class="it">Scheda progetto</span><span class="en">Project details</span> ↗</span></button>
+    <div class="titlebar">
+      <span class="name mono">stasera.session</span>
+      <span class="tc mono">00:27:30</span>
+    </div>
+    <div class="body">
+      <h3>Stasera non tornerò</h3>
+      <span class="role-tag mono"><span class="it">MUSICA — SOUND DESIGN — MIX POST 5.1 E STEREO</span><span class="en">MUSIC — SOUND DESIGN — 5.1 &amp; STEREO POST MIX</span></span>
+      <p><span class="it">Cortometraggio. Musiche originali, sound design e mix finale in 5.1 e stereo.</span><span class="en">A short film. Original music, sound design and final mix in 5.1 and stereo.</span></p>
+      <section class="study" hidden><h4>A second voice in a single take</h4><p>Throughout the long take, the protagonist speaks about the violence she has experienced. I wanted the score to sustain the tension by following each emotional shift in her account. I chose a single instrument to give her a second voice.</p>
+<h4>The sound of the Trautonium</h4><p>I first imagined the sound together with the melody and harmony. I used my own reconstruction of the Trautonium. By shaping the synthesizer’s formants and dynamics, I could move from the lyrical phrasing of a bowed string instrument to a tone that sometimes sounds almost human.</p>
+<h4>Mixing in 5.1 and stereo</h4><p>The protagonist speaks almost continuously. In both mixes, the challenge was to keep the tension in the score audible without losing a single word of her account.</p></section><a class="study-link" href="projects/stasera-non-tornero.html">Read the case study ↗</a>
+      <div class="credit"><span class="it">Scritto e diretto da Ivano Iglio — Produzione Alchemia Pictures</span><span class="en">Written and directed by Ivano Iglio — Produced by Alchemia Pictures</span></div>
+      <div class="watch"><button type="button" class="watch-btn" data-yt="YaaLb89eyVM" data-si="IIFy8VVEwyb08zP" data-title="Stasera non tornerò" aria-label="Guarda il corto completo: Stasera non tornerò / Watch the full short: Stasera non tornerò"><span class="play" aria-hidden="true">&#9654;</span><span class="label"><span class="it">Guarda il corto completo</span><span class="en">Watch the full short</span></span><span class="yt">YOUTUBE</span></button></div>
+    </div>
+  </article>
+<article class="window" id="xiii" style="--dx:-10px;--rot:-1deg">
+    <button type="button" class="poster" aria-haspopup="dialog"><img loading="lazy" class="cover" style="aspect-ratio:700/1248" src="../media/cinema-7.jpeg" alt="XIII"><span class="cue mono"><span class="it">Scheda progetto</span><span class="en">Project details</span> ↗</span></button>
+    <div class="titlebar">
+      <span class="name mono">xiii.session</span>
+      <span class="tc mono">00:30:07</span>
+    </div>
+    <div class="body">
+      <h3>XIII</h3>
+      <span class="role-tag mono"><span class="it">MUSICA — SOUND DESIGN — POST-PRODUZIONE AUDIO</span><span class="en">MUSIC — SOUND DESIGN — AUDIO POST-PRODUCTION</span></span>
+      <p><span class="it">Il viaggio onirico di un soldato che si ritrova nel XIII canto dell'Inferno dantesco: perso in una selva oscura, la sua mente viene straziata da presenze inquietanti.</span><span class="en">The dream-journey of a soldier who finds himself in the thirteenth canto of Dante's Inferno — lost in a dark wood, his mind torn apart by unsettling presences.</span></p>
+      <section class="study" hidden><h4>Voice echoes in the 5.1 mix</h4><p>I placed the vocal echoes across the 5.1 surround field. I wanted the voices to sound as though they came from both the forest and the soldier’s mind.</p><p>A theme played by the strings accompanies the gradual deterioration of his mental state.</p></section><a class="study-link" href="projects/xiii.html">Read the case study ↗</a>
+      <div class="credit"><span class="it">Scritto e diretto da Ivano Iglio — selezionato per l'Intonations Festival di San Pietroburgo, dedicato interamente all'audio</span><span class="en">Written and directed by Ivano Iglio — selected for the Intonations Festival in St. Petersburg, dedicated entirely to sound</span></div>
+      <div class="watch"><button type="button" class="watch-btn" data-yt="5dYsvZbz0bI" data-si="7RxqjD60ZOVYBFHc" data-title="XIII" aria-label="Guarda il corto completo: XIII / Watch the full short: XIII"><span class="play" aria-hidden="true">&#9654;</span><span class="label"><span class="it">Guarda il corto completo</span><span class="en">Watch the full short</span></span><span class="yt">YOUTUBE</span></button></div>
+    </div>
+  </article>
+<article class="window" id="viscere" style="--dx:10px;--rot:1deg">
+    <button type="button" class="poster" aria-haspopup="dialog"><img loading="lazy" class="cover" style="aspect-ratio:700/1050" src="../media/cinema-8.jpeg" alt="Viscere"><span class="cue mono"><span class="it">Scheda progetto</span><span class="en">Project details</span> ↗</span></button>
+    <div class="titlebar">
+      <span class="name mono">viscere.session</span>
+      <span class="tc mono">00:35:15</span>
+    </div>
+    <div class="body">
+      <h3>Viscere</h3>
+      <span class="role-tag mono"><span class="it">MUSICA</span><span class="en">MUSIC</span></span>
+      <p><span class="it">Corto d'animazione realizzato con Unreal Engine 5. Un uomo cade in uno stato onirico e, nella lotta per la vita, incontra la morte.</span><span class="en">An animated short made with Unreal Engine 5. A man falls into a dream state and, fighting for his life, encounters death.</span></p>
+      <section class="study" hidden><h4>Orchestral writing and electronic timbres</h4><p>For Viscere, I combined electronic timbres with expansive orchestral writing. Together they define the character of the dream world.</p><p>In a silent short, the score has a narrative role. I wrote the music to carry the transition from waking to dreaming and accompany the protagonist’s encounter with death.</p></section><a class="study-link" href="projects/viscere.html">Read the case study ↗</a>
+      <div class="credit"><span class="it">Regia di Alessandro Barbato</span><span class="en">Directed by Alessandro Barbato</span></div>
+
+    </div>
+  </article>
+<article class="window" id="hwc" style="--dx:-10px;--rot:-1deg">
+    <button type="button" class="poster" aria-haspopup="dialog"><img loading="lazy" class="cover" style="aspect-ratio:700/1050" src="../media/cinema-9.jpeg" alt="Handle with Care"><span class="cue mono"><span class="it">Scheda progetto</span><span class="en">Project details</span> ↗</span></button>
+    <div class="titlebar">
+      <span class="name mono">hwc.session</span>
+      <span class="tc mono">00:39:40</span>
+    </div>
+    <div class="body">
+      <h3>Handle with Care</h3>
+      <span class="role-tag mono"><span class="it">MUSICA</span><span class="en">MUSIC</span></span>
+      <p><span class="it">Animazione realizzata con Unreal Engine 5. Una storia commovente: il legame tra due sorelle guarisce qualsiasi male.</span><span class="en">An animated short made with Unreal Engine 5. A moving story about how the bond between two sisters can heal anything.</span></p>
+      <section class="study" hidden><h4>Theme and interlocking rhythms on muted piano</h4><p>I used a piano with a mute for the sisters’ theme. I wanted a subdued tone and a light touch for the scene in which the younger sister sees the older one turn to stone.</p><p>In the next passage, I interlocked several piano lines with different rhythms. A pulse gradually emerges from their overlap, underscoring the recovery after the separation.</p></section><a class="study-link" href="projects/handle-with-care.html">Read the case study ↗</a>
+
+
+    </div>
+  </article></div>
+  </section>
+</main>
+
+<div class="cookiebar hidden" id="cookiebar">
+  <p>
+    <span class="it">Questo sito include contenuti di terze parti (player audio ReelCrafter e Spotify, video YouTube, embed di gioco itch.io) che possono impostare cookie tecnici e di terze parti, necessari per mostrare quei contenuti.</span>
+    <span class="en">This site includes third-party content (ReelCrafter and Spotify audio players, YouTube videos, itch.io game embeds) that may set technical and third-party cookies, required to display that content.</span>
+  </p>
+  <div class="actions">
+    <button class="accept-essential" onclick="cookieChoice('essential')" aria-label="Accetta solo i cookie necessari / Accept only essential cookies"><span class="it">Solo necessari</span><span class="en">Essential only</span></button>
+    <button class="accept-all" onclick="cookieChoice('all')" aria-label="Accetta tutti i cookie / Accept all cookies"><span class="it">Accetta tutti</span><span class="en">Accept all</span></button>
+  </div>
+</div>
+
+<button id="backtotop" class="backtotop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Torna all'inizio della pagina / Back to top of page">↑</button>
+<script>
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in-view'); } });
+}, { threshold:0.05 });
+document.querySelectorAll('.window').forEach(w=>io.observe(w));
+
+
+const tc = document.getElementById('tc');
+function fmt(n){ return String(n).padStart(2,'0'); }
+function updateTC(){
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? window.scrollY / max : 0;
+  const totalFrames = Math.floor(pct * (60*60*30));
+  const ff = totalFrames % 30, ss = Math.floor(totalFrames/30)%60, mm = Math.floor(totalFrames/30/60)%60, hh = Math.floor(totalFrames/30/60/60);
+  tc.textContent = `${fmt(hh)}:${fmt(mm)}:${fmt(ss)}:${fmt(ff)}`;
+}
+window.addEventListener('scroll', updateTC, { passive:true });
+updateTC();
+
+/* --- cookie notice (informational; does not block third-party embeds) --- */
+function cookieChoice(choice){
+  try{ localStorage.setItem('ma_cookie_consent', choice); }catch(e){}
+  document.getElementById('cookiebar').classList.add('hidden');
+  document.body.classList.remove('cookiebar-open');
+}
+(function(){
+  let consent = null;
+  try{ consent = localStorage.getItem('ma_cookie_consent'); }catch(e){}
+  if(!consent){
+    document.addEventListener('DOMContentLoaded', function(){
+      document.getElementById('cookiebar').classList.remove('hidden');
+      document.body.classList.add('cookiebar-open');
+    });
+  }
+})();
+
+/* --- back to top --- */
+const btt = document.getElementById('backtotop');
+function updateBTT(){
+  if(!btt) return;
+  if(window.scrollY > 500){ btt.classList.add('visible'); } else { btt.classList.remove('visible'); }
+}
+window.addEventListener('scroll', updateBTT, { passive:true });
+updateBTT();
+
+</script>
+</body>
+</html>
